@@ -57,7 +57,7 @@ The game itself uses only the Python standard library. To regenerate the PDF rep
 
 ## Submission package
 
-The RAR archive `AI_Project_Submission.rar` contains the runnable source, report, screenshot, and tests. Complete the team member names and actual contributions in the report before uploading it to the course portal.
+The RAR archive `AI_Project_Submission.rar` contains the runnable source, report, screenshot, and tests.
 
 ## Notes
 

@@ -195,7 +195,6 @@ def build_report():
     cover_info = [
         [para("Course", styles["CellLabel"]), para("Artificial Intelligence", styles["Cell"])],
         [para("Term", styles["CellLabel"]), para("Fall 2026-2027", styles["Cell"])],
-        [para("Team", styles["CellLabel"]), para("Complete the member names and roles before submission.", styles["Cell"])],
         [para("Application", styles["CellLabel"]), para("Python 3.10+ with Tkinter", styles["Cell"])],
     ]
     story.append(make_table(cover_info, [1.35 * inch, 4.9 * inch], header=False))
@@ -325,38 +324,7 @@ def build_report():
     story.append(para("Figure 1. Live gameplay after the player moved and the officers advanced along their planned paths.", styles["Small"]))
 
     story.append(PageBreak())
-    story.append(para("8. Team Members and Contributions", styles["Section"]))
-    story.append(
-        para(
-            "The course allows teams of three to five students and requires each member's actual role to be listed. Complete this table with the real team information and make sure each member can explain their contribution during the oral questions.",
-            styles["BodyTextCustom"],
-        )
-    )
-    member_rows = [[para("Student name", styles["CellHeader"]), para("Actual contribution", styles["CellHeader"])]]
-    for _ in range(5):
-        member_rows.append([para(" ", styles["Cell"]), para(" ", styles["Cell"])])
-    member_table = Table(
-        member_rows,
-        colWidths=[2.1 * inch, 4.15 * inch],
-        rowHeights=[0.32 * inch] + [0.46 * inch] * 5,
-        repeatRows=1,
-        hAlign="LEFT",
-    )
-    member_table.setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("GRID", (0, 0), (-1, -1), 0.45, GRID),
-                ("BACKGROUND", (0, 0), (-1, 0), NAVY),
-                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, PALE]),
-                ("LEFTPADDING", (0, 0), (-1, -1), 7),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 7),
-            ]
-        )
-    )
-    story.append(member_table)
-
-    story.append(para("9. Limitations and Conclusion", styles["Section"]))
+    story.append(para("8. Limitations and Conclusion", styles["Section"]))
     story.append(
         para(
             "The game is a local educational application. It does not use networking or persist scores. The officers plan independently and do not coordinate their movement. A* returns a shortest path to each officer's current target, but the player's future movement can change that target on the next turn. The interface and search routine are intentionally small enough to explain during the course demonstration.",
@@ -365,7 +333,7 @@ def build_report():
     )
     story.append(
         para(
-            "The project demonstrates how state-space search can drive visible agent behavior in a working game. Before submission, the team should fill in its names and contributions, run the application on the final packaging computer, and create the RAR archive with the complete source and this report.",
+            "The project demonstrates how state-space search can drive visible agent behavior in a working game. Run the application on the final packaging computer and create the required RAR archive with the complete source and this report.",
             styles["BodyTextCustom"],
         )
     )
