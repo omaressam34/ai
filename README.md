@@ -35,7 +35,29 @@ A* searches for a shortest route through adjacent walkable grid cells. It combin
 ## Files
 
 - `main.py` — game logic, graphical interface, map generation, and A* search.
+- `tests/test_game_logic.py` — repeatable tests for pathfinding, map connectivity, pursuit targeting, and difficulty settings.
+- `docs/AI_Project_Report.pdf` — course report covering the idea, algorithms, design, operation, input/output samples, and test results.
+- `docs/screenshots/gameplay.png` — screenshot captured from the running game.
+- `tools/generate_report.py` — script used to generate the PDF report.
 - `.gitignore` — excludes Python cache files and common editor settings.
+
+## Gameplay screenshot
+
+![Thief and Police gameplay showing A* pursuit paths](docs/screenshots/gameplay.png)
+
+## Run the tests
+
+From the project folder, run:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+The game itself uses only the Python standard library. To regenerate the PDF report, install the report-generation dependencies with `python -m pip install -r tools/requirements.txt`, then run `python tools/generate_report.py`.
+
+## Submission package
+
+The RAR archive `AI_Project_Submission.rar` contains the runnable source, report, screenshot, and tests. Complete the team member names and actual contributions in the report before uploading it to the course portal.
 
 ## Notes
 
