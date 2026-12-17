@@ -17,6 +17,21 @@ POLICE_START: tuple[Cell, Cell] = ((14, 20), (0, 20))
 MONEY_COUNT = 8
 WALL_CHANCE = 0.22
 SPEEDS = {"سهل": 450, "متوسط": 320, "صعب": 220}
+COLORS = {
+    "background": "#0b1220",
+    "panel": "#111c2d",
+    "panel_border": "#24354b",
+    "cell": "#1b2a3d",
+    "cell_border": "#26384d",
+    "wall": "#34465e",
+    "text": "#edf4ff",
+    "muted": "#9eafc5",
+    "accent": "#38bdf8",
+    "coin": "#fbbf24",
+    "player": "#14b8a6",
+    "police_1": "#fb7185",
+    "police_2": "#a78bfa",
+}
 DIRECTIONS = {
     "Up": (-1, 0),
     "Down": (1, 0),
@@ -110,15 +125,65 @@ def make_map() -> set[Cell]:
 class Game:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        root.title("الحرامي والشرطي")
+        root.title("مطاردة A* | الحرامي والشرطي")
+        root.configure(bg=COLORS["background"])
         root.resizable(False, False)
 
-        toolbar = tk.Frame(root)
-        toolbar.pack(pady=(8, 2))
-        self.level = tk.StringVar(value="متوسط")
-        tk.Button(toolbar, text="لعبة جديدة", command=self.reset, takefocus=False).pack(
-            side="left", padx=4
+        shell = tk.Frame(root, bg=COLORS["background"], padx=16, pady=14)
+        shell.pack()
+
+        header = tk.Frame(shell, bg=COLORS["background"])
+        header.pack(fill="x", pady=(0, 12))
+        title_block = tk.Frame(header, bg=COLORS["background"])
+        title_block.pack(side="right", anchor="e")
+        tk.Label(
+            title_block,
+            text="الحرامي والشرطي",
+            font=("Segoe UI", 20, "bold"),
+            fg=COLORS["text"],
+            bg=COLORS["background"],
+        ).pack(anchor="e")
+        tk.Label(
+            title_block,
+            text="مطاردة ذكية بخوارزمية A*",
+            font=("Segoe UI", 10),
+            fg=COLORS["muted"],
+            bg=COLORS["background"],
+        ).pack(anchor="e", pady=(2, 0))
+        self.new_game_button = tk.Button(
+            header,
+            text="لعبة جديدة  ↻",
+            command=self.reset,
+            takefocus=False,
+            font=("Segoe UI", 10, "bold"),
+            fg=COLORS["background"],
+            bg=COLORS["accent"],
+            activebackground="#7dd3fc",
+            activeforeground=COLORS["background"],
+            relief="flat",
+            padx=14,
+            pady=8,
+            cursor="hand2",
         )
+        self.new_game_button.pack(side="left", anchor="s")
+
+        toolbar = tk.Frame(
+            shell,
+            bg=COLORS["panel"],
+            highlightbackground=COLORS["panel_border"],
+            highlightthickness=1,
+            padx=10,
+            pady=5,
+        )
+        toolbar.pack(fill="x", pady=(0, 8))
+        tk.Label(
+            toolbar,
+            text="سرعة المطاردة",
+            font=("Segoe UI", 9, "bold"),
+            fg=COLORS["muted"],
+            bg=COLORS["panel"],
+        ).pack(side="right", padx=(8, 4))
+        self.level = tk.StringVar(value="متوسط")
         for name in SPEEDS:
             tk.Radiobutton(
                 toolbar,
@@ -126,20 +191,77 @@ class Game:
                 value=name,
                 variable=self.level,
                 takefocus=False,
-            ).pack(side="left")
+                font=("Segoe UI", 9),
+                fg=COLORS["text"],
+                bg=COLORS["panel"],
+                selectcolor="#203650",
+                activebackground=COLORS["panel"],
+                activeforeground=COLORS["accent"],
+                padx=6,
+            ).pack(side="right")
 
-        self.info = tk.Label(root, font=("Arial", 12))
-        self.info.pack(pady=2)
-        tk.Label(root, text="اتحرك بالأسهم، لمّ الفلوس واهرب من الشرطة").pack(pady=(0, 6))
+        status = tk.Frame(
+            shell,
+            bg=COLORS["panel"],
+            highlightbackground=COLORS["panel_border"],
+            highlightthickness=1,
+            padx=12,
+            pady=8,
+        )
+        status.pack(fill="x", pady=(0, 8))
+        self.info = tk.Label(
+            status,
+            text="",
+            font=("Segoe UI", 10, "bold"),
+            fg=COLORS["text"],
+            bg=COLORS["panel"],
+            anchor="e",
+        )
+        self.info.pack(side="right", fill="x", expand=True)
+        self.help_label = tk.Label(
+            status,
+            text="تحرك بالأسهم  •  اجمع كل العملات  •  اهرب من الشرطيين",
+            font=("Segoe UI", 9),
+            fg=COLORS["muted"],
+            bg=COLORS["panel"],
+        )
+        self.help_label.pack(side="left", padx=(8, 0))
 
         self.canvas = tk.Canvas(
-            root,
+            shell,
             width=COLS * CELL_SIZE,
             height=ROWS * CELL_SIZE,
-            bg="white",
+            bg=COLORS["background"],
             highlightthickness=0,
         )
-        self.canvas.pack(padx=8, pady=(0, 8))
+        self.canvas.pack()
+
+        legend = tk.Frame(shell, bg=COLORS["background"])
+        legend.pack(fill="x", pady=(9, 0))
+        for label, color in (
+            ("اللاعب", COLORS["player"]),
+            ("الشرطي الأول", COLORS["police_1"]),
+            ("الشرطي الثاني", COLORS["police_2"]),
+            ("عملة", COLORS["coin"]),
+            ("جدار", COLORS["wall"]),
+        ):
+            item = tk.Frame(legend, bg=COLORS["background"])
+            item.pack(side="right", padx=(0, 12))
+            tk.Label(
+                item,
+                text="●",
+                font=("Segoe UI", 10, "bold"),
+                fg=color,
+                bg=COLORS["background"],
+            ).pack(side="right", padx=(4, 0))
+            tk.Label(
+                item,
+                text=label,
+                font=("Segoe UI", 8),
+                fg=COLORS["muted"],
+                bg=COLORS["background"],
+            ).pack(side="right")
+
         root.bind("<KeyPress>", self.move)
 
         self.job: str | None = None
@@ -158,6 +280,7 @@ class Game:
             if (row, col) not in self.walls and (row, col) not in (START, *POLICE_START)
         ]
         self.money = set(random.sample(free_cells, MONEY_COUNT))
+        self.collected = 0
         self.thief = START
         self.police = list(POLICE_START)
         self.direction = (0, 1)
@@ -176,7 +299,9 @@ class Game:
 
         self.thief = next_cell
         self.direction = direction
-        self.money.discard(next_cell)
+        if next_cell in self.money:
+            self.money.remove(next_cell)
+            self.collected += 1
         self.check_end_state()
         self.draw()
 
@@ -219,28 +344,39 @@ class Game:
         self.canvas.delete("all")
         for row in range(ROWS):
             for col in range(COLS):
-                color = "#37474f" if (row, col) in self.walls else "white"
+                color = COLORS["wall"] if (row, col) in self.walls else COLORS["cell"]
                 self.canvas.create_rectangle(
                     col * CELL_SIZE,
                     row * CELL_SIZE,
                     (col + 1) * CELL_SIZE,
                     (row + 1) * CELL_SIZE,
                     fill=color,
-                    outline="#ddd",
+                    outline=COLORS["background"],
                 )
 
-        for path, color in zip(self.paths, ("#ef5350", "#ab47bc")):
+        for path, color in zip(self.paths, (COLORS["police_1"], COLORS["police_2"])):
+            for first, second in zip(path, path[1:]):
+                x0 = first[1] * CELL_SIZE + CELL_SIZE // 2
+                y0 = first[0] * CELL_SIZE + CELL_SIZE // 2
+                x1 = second[1] * CELL_SIZE + CELL_SIZE // 2
+                y1 = second[0] * CELL_SIZE + CELL_SIZE // 2
+                self.canvas.create_line(x0, y0, x1, y1, fill=color, width=3, dash=(4, 3))
             for row, col in path:
                 x = col * CELL_SIZE + CELL_SIZE // 2
                 y = row * CELL_SIZE + CELL_SIZE // 2
                 self.canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill=color, outline="")
 
         for cell in self.money:
-            self.draw_marker(cell, "#ffca28", "$" )
-        self.draw_marker(self.thief, "#212121", "T", "white")
-        for position, color in zip(self.police, ("#d32f2f", "#7b1fa2")):
-            self.draw_marker(position, color, "P", "white")
-        self.info.config(text=f"الفلوس الباقية: {len(self.money)}  {self.over}")
+            self.draw_marker(cell, COLORS["coin"], "$", "#422006")
+        self.draw_marker(self.thief, COLORS["player"], "T", "#042f2e")
+        for position, color, label in zip(
+            self.police,
+            (COLORS["police_1"], COLORS["police_2"]),
+            ("P1", "P2"),
+        ):
+            self.draw_marker(position, color, label, "#3f1020")
+        status_text = self.over or "اجمع العملات وراقب مسارات المطاردة"
+        self.info.config(text=f"{status_text}    |    العملات: {self.collected}/{MONEY_COUNT}")
 
     def draw_marker(
         self, cell: Cell, color: str, label: str, text_color: str = "black"
@@ -252,7 +388,8 @@ class Game:
             (col + 1) * CELL_SIZE - 5,
             (row + 1) * CELL_SIZE - 5,
             fill=color,
-            outline="",
+            outline="#ffffff",
+            width=1,
         )
         self.canvas.create_text(
             col * CELL_SIZE + CELL_SIZE // 2,
