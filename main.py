@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""لعبة الحرامي والشرطي: مطاردة على شبكة باستخدام خوارزمية A*."""
+"""A grid-based thief and police chase game powered by A* pathfinding."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ START: Cell = (0, 0)
 POLICE_START: tuple[Cell, Cell] = ((14, 20), (0, 20))
 MONEY_COUNT = 8
 WALL_CHANCE = 0.22
-SPEEDS = {"سهل": 450, "متوسط": 320, "صعب": 220}
+SPEEDS = {"Easy": 450, "Medium": 320, "Hard": 220}
 COLORS = {
     "background": "#0b1220",
     "panel": "#111c2d",
@@ -125,7 +125,7 @@ def make_map() -> set[Cell]:
 class Game:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        root.title("مطاردة A* | الحرامي والشرطي")
+        root.title("A* Chase | Thief and Police")
         root.configure(bg=COLORS["background"])
         root.resizable(False, False)
 
@@ -138,21 +138,21 @@ class Game:
         title_block.pack(side="right", anchor="e")
         tk.Label(
             title_block,
-            text="الحرامي والشرطي",
+            text="Thief and Police",
             font=("Segoe UI", 20, "bold"),
             fg=COLORS["text"],
             bg=COLORS["background"],
         ).pack(anchor="e")
         tk.Label(
             title_block,
-            text="مطاردة ذكية بخوارزمية A*",
+            text="A smart chase powered by A* pathfinding",
             font=("Segoe UI", 10),
             fg=COLORS["muted"],
             bg=COLORS["background"],
         ).pack(anchor="e", pady=(2, 0))
         self.new_game_button = tk.Button(
             header,
-            text="لعبة جديدة  ↻",
+            text="New Game  ↻",
             command=self.reset,
             takefocus=False,
             font=("Segoe UI", 10, "bold"),
@@ -178,12 +178,12 @@ class Game:
         toolbar.pack(fill="x", pady=(0, 8))
         tk.Label(
             toolbar,
-            text="سرعة المطاردة",
+            text="CHASE SPEED",
             font=("Segoe UI", 9, "bold"),
             fg=COLORS["muted"],
             bg=COLORS["panel"],
         ).pack(side="right", padx=(8, 4))
-        self.level = tk.StringVar(value="متوسط")
+        self.level = tk.StringVar(value="Medium")
         for name in SPEEDS:
             tk.Radiobutton(
                 toolbar,
@@ -220,7 +220,7 @@ class Game:
         self.info.pack(side="right", fill="x", expand=True)
         self.help_label = tk.Label(
             status,
-            text="تحرك بالأسهم  •  اجمع كل العملات  •  اهرب من الشرطيين",
+            text="Move with arrow keys  •  Collect every coin  •  Escape the police",
             font=("Segoe UI", 9),
             fg=COLORS["muted"],
             bg=COLORS["panel"],
@@ -239,11 +239,11 @@ class Game:
         legend = tk.Frame(shell, bg=COLORS["background"])
         legend.pack(fill="x", pady=(9, 0))
         for label, color in (
-            ("اللاعب", COLORS["player"]),
-            ("الشرطي الأول", COLORS["police_1"]),
-            ("الشرطي الثاني", COLORS["police_2"]),
-            ("عملة", COLORS["coin"]),
-            ("جدار", COLORS["wall"]),
+            ("Player", COLORS["player"]),
+            ("Officer 1", COLORS["police_1"]),
+            ("Officer 2", COLORS["police_2"]),
+            ("Coin", COLORS["coin"]),
+            ("Wall", COLORS["wall"]),
         ):
             item = tk.Frame(legend, bg=COLORS["background"])
             item.pack(side="right", padx=(0, 12))
@@ -311,9 +311,9 @@ class Game:
 
     def check_end_state(self) -> None:
         if self.thief in self.police:
-            self.over = "اتقبض عليك! 🚓"
+            self.over = "Caught! The police got you."
         elif not self.money:
-            self.over = "هربت بالفلوس! 🎉"
+            self.over = "You escaped with all the coins!"
 
     def schedule_chase(self) -> None:
         self.job = self.root.after(SPEEDS[self.level.get()], self.chase)
@@ -375,8 +375,8 @@ class Game:
             ("P1", "P2"),
         ):
             self.draw_marker(position, color, label, "#3f1020")
-        status_text = self.over or "اجمع العملات وراقب مسارات المطاردة"
-        self.info.config(text=f"{status_text}    |    العملات: {self.collected}/{MONEY_COUNT}")
+        status_text = self.over or "Collect coins and watch the chase paths"
+        self.info.config(text=f"{status_text}    |    Coins: {self.collected}/{MONEY_COUNT}")
 
     def draw_marker(
         self, cell: Cell, color: str, label: str, text_color: str = "black"

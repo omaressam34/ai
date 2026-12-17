@@ -1,43 +1,42 @@
-# الحرامي والشرطي
+# Thief and Police
 
-لعبة رسومية بسيطة بلغة Python، يتحرك فيها اللاعب على شبكة لجمع النقود والهروب من شرطيين يخططان لمسارهما باستخدام خوارزمية **A\*** لإيجاد أقصر طريق.
+A small Python game where the player collects coins on a grid while two police officers pursue them using the **A\*** pathfinding algorithm.
 
-تستخدم اللعبة واجهة داكنة، وتعرض مسارات الشرطيين المقترحة وأرقام العملات التي جمعها اللاعب.
+The game includes a dark interface, randomly generated connected maps, adjustable chase speeds, a live coin counter, and visual hints for the officers' planned paths.
 
-## المتطلبات
+## Requirements
 
-- Windows 10 أو أحدث.
-- Python 3.10 أو أحدث.
-- تثبيت Python مع مكوّن Tcl/Tk (يتضمنه مثبت Python الرسمي على Windows عادةً).
-- لا تحتاج اللعبة إلى حزم خارجية.
+- Windows 10 or later.
+- Python 3.10 or later with Tcl/Tk support.
+- No third-party Python packages are required.
 
-## التشغيل
+## Run
 
-افتح PowerShell أو Command Prompt في مجلد المشروع وشغّل:
+Open PowerShell or Command Prompt in the project folder and run:
 
 ```powershell
 python main.py
 ```
 
-إذا كان أمر `python` غير معروف، ثبّت Python ثم أغلق الطرفية وافتحها من جديد.
+If the `python` command is not recognized, install Python with Tcl/Tk support, then reopen the terminal.
 
-## طريقة اللعب
+## How to play
 
-- استخدم أسهم لوحة المفاتيح للتحرك.
-- اجمع النقود الثماني لتفوز.
-- تجنب الشرطيين؛ يبدأان المطاردة بعد أول حركة صحيحة.
-- اختر مستوى السرعة من أزرار **سهل** و**متوسط** و**صعب**.
-- اضغط **لعبة جديدة** لإنشاء خريطة عشوائية أخرى.
+- Use the arrow keys to move.
+- Collect all eight coins to win.
+- Avoid the police. They start chasing after your first valid move.
+- Choose Easy, Medium, or Hard to set the chase speed.
+- Select **New Game** to generate a new random map.
 
-## فكرة الخوارزمية
+## A* pathfinding
 
-تستخدم الشرطة خوارزمية A* للبحث عن أقصر مسار في شبكة تتحرك فيها الشخصيات بين الخلايا المتجاورة. تحسب الخوارزمية تكلفة الخطوات التي قطعتها، وتضيف إليها تقدير Manhattan للمسافة المتبقية. الشرطي الأول يطارد موقع اللاعب، بينما يحاول الثاني الوصول إلى نقطة أمام اتجاه حركته. الجدران تمنع الحركة وتؤخذ في الاعتبار عند البحث عن المسارات.
+A* searches for a shortest route through adjacent walkable grid cells. It combines the cost of the path so far with the Manhattan-distance heuristic to the target. Officer 1 chases the player's current position; Officer 2 aims up to four walkable steps ahead in the player's current direction. Walls are included in route planning, and the officers' current paths are drawn on the board.
 
-## الملفات
+## Files
 
-- `main.py` — منطق اللعبة والواجهة الرسومية وخوارزمية A*.
-- `.gitignore` — يستبعد ملفات Python المؤقتة وإعدادات المحررات.
+- `main.py` — game logic, graphical interface, map generation, and A* search.
+- `.gitignore` — excludes Python cache files and common editor settings.
 
-## ملاحظات
+## Notes
 
-اللعبة تعمل محليًا ولا تستخدم الشبكة أو تحفظ بيانات. اضغط على نافذة اللعبة لتحصل على تركيز لوحة المفاتيح إذا لم تستجب الأسهم.
+The game runs locally, does not use the network, and does not save player data. Click the game window if it does not respond to the arrow keys.
