@@ -41,7 +41,7 @@ Set the initial chase speed from the command line with `python main.py --difficu
 - Press **B** to replay the current map with the same walls and coins.
 - Press **H** to show or hide the officers' planned paths.
 - Press **G** to show or hide the grid lines.
-- Press **C** to show or hide a route to the nearest coin by path length.
+- Press **C** to show or hide a route to the nearest coin by path length. Equal-length routes to different coins are resolved by grid coordinates.
 - Press **Space** to pause or resume the chase.
 - Press **F1** to open the controls and game instructions.
 - Press **F11** to toggle fullscreen. Press **Escape** to leave fullscreen.

@@ -7,6 +7,14 @@ import main
 
 
 class PathfindingTests(unittest.TestCase):
+    def test_nearest_coin_path_breaks_ties_by_coordinate(self):
+        path = main.nearest_coin_path((1, 1), {(1, 0), (0, 1)}, set())
+        self.assertEqual(path, [(1, 1), (0, 1)])
+
+    def test_nearest_coin_path_ignores_unreachable_coins(self):
+        walls = {(row, 1) for row in range(main.ROWS)}
+        self.assertEqual(main.nearest_coin_path((0, 0), {(0, 2)}, walls), [])
+
     def test_start_equal_to_goal_returns_single_cell(self):
         self.assertEqual(main.astar((2, 3), (2, 3), set()), [(2, 3)])
 

@@ -275,7 +275,7 @@ def build_report():
     story.append(para("Run instructions", styles["Subsection"]))
     story.append(
         para(
-            "1. Install Python 3.10+ with Tcl/Tk support.<br/>2. Open a terminal in the project directory.<br/>3. Run: <font name='Courier'>python main.py</font><br/>4. Move with arrows, WASD, or a neighboring-cell click. Use Space to pause, R to restart, H for paths, G for grid lines, C for a coin hint, and F1 for help. Use --seed 42 or --difficulty Hard to set launch options.",
+            "1. Install Python 3.10+ with Tcl/Tk support.<br/>2. Open a terminal in the project directory.<br/>3. Run: <font name='Courier'>python main.py</font><br/>4. Move with arrows, WASD, or a neighboring-cell click. Use Space to pause, R for a new map, B to replay, H for paths, G for grid lines, C for a coin hint, and F1 for help. F11 toggles fullscreen. Use + or - for speed. The timer excludes pauses. Use --seed 42 or --difficulty Hard to set launch options.",
             styles["BodyTextCustom"],
         )
     )
@@ -293,14 +293,14 @@ def build_report():
     story.append(para("6. Testing Results", styles["Section"]))
     story.append(
         para(
-            "The project includes a repeatable unittest suite. The recorded run completed nine tests successfully: shortest valid A* route, start-equals-goal, unreachable target, connectivity of 20 seeded random maps, interception target stopping at a wall, difficulty-level ordering, WASD key mapping, pause/resume scheduling, and click-to-cell mapping. The game source also passed Python bytecode compilation. These checks cover core logic; interactive gameplay should also be demonstrated on the submission computer.",
+            "The project includes a repeatable unittest suite. The recorded run completed twelve tests successfully, covering A* routes, unreachable targets, connectivity of 20 seeded maps, interception targeting, difficulty settings, input mapping, pause/resume scheduling, the active timer, and nearest-coin route selection. The game source also passed Python bytecode compilation. These checks cover core logic; interactive gameplay should also be demonstrated on the submission computer.",
             styles["BodyTextCustom"],
         )
     )
     result_rows = [
         [para("Check", styles["CellHeader"]), para("Result", styles["CellHeader"])],
         [para("Python compile check", styles["Cell"]), para("Passed", styles["Cell"])],
-        [para("Unit tests", styles["Cell"]), para("9 passed, 0 failed", styles["Cell"])],
+        [para("Unit tests", styles["Cell"]), para("12 passed, 0 failed", styles["Cell"])],
         [para("Random-map connectivity", styles["Cell"]), para("20 deterministic seeds passed", styles["Cell"])],
         [para("GUI screenshot", styles["Cell"]), para("Captured from a live game window after player movement and one police update.", styles["Cell"])],
     ]

@@ -108,6 +108,12 @@ def ambush_target(thief: Cell, direction: tuple[int, int], walls: set[Cell]) -> 
     return target
 
 
+def nearest_coin_path(start: Cell, coins: set[Cell], walls: set[Cell]) -> list[Cell]:
+    """Return a shortest route to a coin, breaking ties by cell coordinates."""
+    paths = (astar(start, coin, walls) for coin in coins)
+    return min((path for path in paths if path), key=lambda path: (len(path), path[-1]), default=[])
+
+
 def make_map() -> set[Cell]:
     """Create random walls while keeping every open cell reachable from START."""
     protected = {START, *POLICE_START}
@@ -495,8 +501,7 @@ class Game:
             self.board_key = board_key
 
         if self.show_coin_hint and self.money:
-            routes = (astar(self.thief, coin, self.walls) for coin in self.money)
-            route = min((path for path in routes if path), key=len, default=[])
+            route = nearest_coin_path(self.thief, self.money, self.walls)
             for first, second in zip(route, route[1:]):
                 self.canvas.create_line(
                     first[1] * CELL_SIZE + CELL_SIZE // 2,
