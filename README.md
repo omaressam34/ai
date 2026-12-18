@@ -32,6 +32,10 @@ If the `python` command is not recognized, install Python with Tcl/Tk support, t
 
 A* searches for a shortest route through adjacent walkable grid cells. It combines the cost of the path so far with the Manhattan-distance heuristic to the target. Officer 1 chases the player's current position; Officer 2 aims up to four walkable steps ahead in the player's current direction. Walls are included in route planning, and the officers' current paths are drawn on the board.
 
+### Example calculation
+
+For a target at `(2, 3)` and a candidate cell at `(1, 1)`, the Manhattan distance is `|2 - 1| + |3 - 1| = 3`. If the officer has already taken two steps to reach that candidate, its A* score is `f = g + h = 2 + 3 = 5`. The search prioritizes lower scores while checking walls before adding neighboring cells.
+
 ## Files
 
 - `main.py` — game logic, graphical interface, map generation, and A* search.
