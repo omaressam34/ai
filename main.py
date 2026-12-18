@@ -281,19 +281,21 @@ class Game:
         self.board_key: tuple[frozenset[Cell], bool] | None = None
         self.reset()
 
-    def reset(self) -> None:
+    def reset(self, replay: bool = False) -> None:
         if self.job is not None:
             self.root.after_cancel(self.job)
             self.job = None
 
-        self.walls = make_map()
-        free_cells = [
-            (row, col)
-            for row in range(ROWS)
-            for col in range(COLS)
-            if (row, col) not in self.walls and (row, col) not in (START, *POLICE_START)
-        ]
-        self.money = set(random.sample(free_cells, MONEY_COUNT))
+        if not replay:
+            self.walls = make_map()
+            free_cells = [
+                (row, col)
+                for row in range(ROWS)
+                for col in range(COLS)
+                if (row, col) not in self.walls and (row, col) not in (START, *POLICE_START)
+            ]
+            self.initial_money = set(random.sample(free_cells, MONEY_COUNT))
+        self.money = self.initial_money.copy()
         self.collected = 0
         self.moves = 0
         self.thief = START
@@ -314,6 +316,9 @@ class Game:
             return
         if event.keysym.lower() == "r":
             self.reset()
+            return
+        if event.keysym.lower() == "b":
+            self.reset(replay=True)
             return
         if event.keysym.lower() == "h":
             self.show_paths = not self.show_paths

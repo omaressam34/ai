@@ -37,6 +37,7 @@ Set the initial chase speed from the command line with `python main.py --difficu
 - Choose Easy, Medium, or Hard to set the chase speed.
 - Select **New Game** to generate a new random map.
 - Press **R** to restart immediately from the keyboard.
+- Press **B** to replay the current map with the same walls and coins.
 - Press **H** to show or hide the officers' planned paths.
 - Press **G** to show or hide the grid lines.
 - Press **C** to show or hide a route to the nearest coin by path length.
