@@ -278,6 +278,7 @@ class Game:
         self.show_paths = True
         self.show_grid = True
         self.show_coin_hint = False
+        self.board_key: tuple[frozenset[Cell], bool] | None = None
         self.reset()
 
     def reset(self) -> None:
@@ -383,10 +384,12 @@ class Game:
         try:
             messagebox.showinfo(
                 "Game Controls",
-                "Move: arrow keys or WASD\n"
+                "Move: arrow keys, WASD, or click a neighboring cell\n"
                 "Pause or resume: Space\n"
                 "Restart: R\n"
                 "Show or hide paths: H\n"
+                "Show or hide grid lines: G\n"
+                "Show or hide nearest coin route: C\n"
                 "Help: F1\n\n"
                 "Collect every coin and avoid the officers.",
                 parent=self.root,
@@ -421,18 +424,23 @@ class Game:
             self.schedule_chase()
 
     def draw(self) -> None:
-        self.canvas.delete("all")
-        for row in range(ROWS):
-            for col in range(COLS):
-                color = COLORS["wall"] if (row, col) in self.walls else COLORS["cell"]
-                self.canvas.create_rectangle(
-                    col * CELL_SIZE,
-                    row * CELL_SIZE,
-                    (col + 1) * CELL_SIZE,
-                    (row + 1) * CELL_SIZE,
-                    fill=color,
-                    outline=COLORS["background"] if self.show_grid else color,
-                )
+        self.canvas.delete("dynamic")
+        board_key = (frozenset(self.walls), self.show_grid)
+        if board_key != self.board_key:
+            self.canvas.delete("board")
+            for row in range(ROWS):
+                for col in range(COLS):
+                    color = COLORS["wall"] if (row, col) in self.walls else COLORS["cell"]
+                    self.canvas.create_rectangle(
+                        col * CELL_SIZE,
+                        row * CELL_SIZE,
+                        (col + 1) * CELL_SIZE,
+                        (row + 1) * CELL_SIZE,
+                        fill=color,
+                        outline=COLORS["background"] if self.show_grid else color,
+                        tags="board",
+                    )
+            self.board_key = board_key
 
         if self.show_coin_hint and self.money:
             routes = (astar(self.thief, coin, self.walls) for coin in self.money)
@@ -446,6 +454,7 @@ class Game:
                     fill="#84cc16",
                     width=3,
                     dash=(3, 4),
+                    tags="dynamic",
                 )
 
         visible_paths = self.paths if self.show_paths else []
@@ -455,11 +464,11 @@ class Game:
                 y0 = first[0] * CELL_SIZE + CELL_SIZE // 2
                 x1 = second[1] * CELL_SIZE + CELL_SIZE // 2
                 y1 = second[0] * CELL_SIZE + CELL_SIZE // 2
-                self.canvas.create_line(x0, y0, x1, y1, fill=color, width=3, dash=(4, 3))
+                self.canvas.create_line(x0, y0, x1, y1, fill=color, width=3, dash=(4, 3), tags="dynamic")
             for row, col in path:
                 x = col * CELL_SIZE + CELL_SIZE // 2
                 y = row * CELL_SIZE + CELL_SIZE // 2
-                self.canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill=color, outline="")
+                self.canvas.create_oval(x - 3, y - 3, x + 3, y + 3, fill=color, outline="", tags="dynamic")
 
         for cell in self.money:
             self.draw_marker(cell, COLORS["coin"], "$", "#422006")
@@ -485,12 +494,14 @@ class Game:
             fill=color,
             outline="#ffffff",
             width=1,
+            tags="dynamic",
         )
         self.canvas.create_text(
             col * CELL_SIZE + CELL_SIZE // 2,
             row * CELL_SIZE + CELL_SIZE // 2,
             text=label,
             fill=text_color,
+            tags="dynamic",
         )
 
 

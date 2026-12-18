@@ -1,5 +1,6 @@
 import random
 import unittest
+from types import SimpleNamespace
 from unittest.mock import Mock
 
 import main
@@ -46,6 +47,12 @@ class PathfindingTests(unittest.TestCase):
 
 
 class GameBehaviorTests(unittest.TestCase):
+    def test_click_maps_pixels_to_grid_cell(self):
+        game = main.Game.__new__(main.Game)
+        game.move_to = Mock()
+        game.click_cell(SimpleNamespace(x=main.CELL_SIZE * 3 + 2, y=main.CELL_SIZE * 2 + 1))
+        game.move_to.assert_called_once_with((2, 3))
+
     def test_wasd_keys_match_arrow_directions(self):
         for key, arrow in {"w": "Up", "a": "Left", "s": "Down", "d": "Right"}.items():
             self.assertEqual(main.MOVEMENT_KEYS[key], main.DIRECTIONS[arrow])
