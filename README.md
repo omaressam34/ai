@@ -36,6 +36,7 @@ python main.py --seed 42
 - Select **New Game** to generate a new random map.
 - Press **R** to restart immediately from the keyboard.
 - Press **H** to show or hide the officers' planned paths.
+- Press **G** to show or hide the grid lines.
 - Press **Space** to pause or resume the chase.
 - Press **F1** to open the controls and game instructions.
 - The status bar tracks valid moves and collected coins for the current game.

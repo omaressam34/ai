@@ -276,6 +276,7 @@ class Game:
 
         self.job: str | None = None
         self.show_paths = True
+        self.show_grid = True
         self.reset()
 
     def reset(self) -> None:
@@ -314,6 +315,10 @@ class Game:
             return
         if event.keysym.lower() == "h":
             self.show_paths = not self.show_paths
+            self.draw()
+            return
+        if event.keysym.lower() == "g":
+            self.show_grid = not self.show_grid
             self.draw()
             return
 
@@ -421,7 +426,7 @@ class Game:
                     (col + 1) * CELL_SIZE,
                     (row + 1) * CELL_SIZE,
                     fill=color,
-                    outline=COLORS["background"],
+                    outline=COLORS["background"] if self.show_grid else color,
                 )
 
         visible_paths = self.paths if self.show_paths else []
