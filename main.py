@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import heapq
 import random
 import tkinter as tk
@@ -434,6 +435,11 @@ class Game:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Play Thief and Police.")
+    parser.add_argument("--seed", type=int, help="Use a reproducible sequence of maps.")
+    args = parser.parse_args()
+    if args.seed is not None:
+        random.seed(args.seed)
     root = tk.Tk()
     Game(root)
     root.mainloop()

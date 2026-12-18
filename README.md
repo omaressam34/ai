@@ -20,6 +20,12 @@ python main.py
 
 If the `python` command is not recognized, install Python with Tcl/Tk support, then reopen the terminal.
 
+To reproduce a sequence of random maps, provide a seed when starting the game.
+
+```powershell
+python main.py --seed 42
+```
+
 ## How to play
 
 - Use the arrow keys or **W**, **A**, **S**, **D** to move.
