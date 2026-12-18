@@ -38,6 +38,13 @@ DIRECTIONS = {
     "Left": (0, -1),
     "Right": (0, 1),
 }
+MOVEMENT_KEYS = {
+    **DIRECTIONS,
+    "w": DIRECTIONS["Up"],
+    "s": DIRECTIONS["Down"],
+    "a": DIRECTIONS["Left"],
+    "d": DIRECTIONS["Right"],
+}
 
 
 def neighbors(cell: Cell, walls: set[Cell]) -> Iterator[Cell]:
@@ -298,7 +305,7 @@ class Game:
             self.draw()
             return
 
-        direction = DIRECTIONS.get(event.keysym)
+        direction = MOVEMENT_KEYS.get(event.keysym) or MOVEMENT_KEYS.get(event.keysym.lower())
         if direction is None or self.over:
             return
 

@@ -22,7 +22,7 @@ If the `python` command is not recognized, install Python with Tcl/Tk support, t
 
 ## How to play
 
-- Use the arrow keys to move.
+- Use the arrow keys or **W**, **A**, **S**, **D** to move.
 - Collect all eight coins to win.
 - Avoid the police. They start chasing after your first valid move.
 - Choose Easy, Medium, or Hard to set the chase speed.
