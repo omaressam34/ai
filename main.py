@@ -227,7 +227,7 @@ class Game:
         self.info.pack(side="right", fill="x", expand=True)
         self.help_label = tk.Label(
             status,
-            text="Arrows: move  •  R: restart  •  H: toggle paths",
+            text="Arrows/WASD: move  •  Space: pause  •  R: restart  •  H: paths",
             font=("Segoe UI", 9),
             fg=COLORS["muted"],
             bg=COLORS["panel"],
@@ -293,10 +293,15 @@ class Game:
         self.police = list(POLICE_START)
         self.direction = (0, 1)
         self.over = ""
+        self.started = False
+        self.paused = False
         self.paths: list[list[Cell]] = []
         self.draw()
 
     def move(self, event: tk.Event) -> None:
+        if event.keysym == "space":
+            self.toggle_pause()
+            return
         if event.keysym.lower() == "r":
             self.reset()
             return
@@ -306,7 +311,7 @@ class Game:
             return
 
         direction = MOVEMENT_KEYS.get(event.keysym) or MOVEMENT_KEYS.get(event.keysym.lower())
-        if direction is None or self.over:
+        if direction is None or self.over or self.paused:
             return
 
         next_cell = (self.thief[0] + direction[0], self.thief[1] + direction[1])
@@ -314,6 +319,7 @@ class Game:
             return
 
         self.thief = next_cell
+        self.started = True
         self.direction = direction
         if next_cell in self.money:
             self.money.remove(next_cell)
@@ -331,12 +337,23 @@ class Game:
         elif not self.money:
             self.over = "You escaped with all the coins!"
 
+    def toggle_pause(self) -> None:
+        if self.over:
+            return
+        self.paused = not self.paused
+        if self.paused and self.job is not None:
+            self.root.after_cancel(self.job)
+            self.job = None
+        elif not self.paused and self.started:
+            self.schedule_chase()
+        self.draw()
+
     def schedule_chase(self) -> None:
         self.job = self.root.after(SPEEDS[self.level.get()], self.chase)
 
     def chase(self) -> None:
         self.job = None
-        if self.over:
+        if self.over or self.paused:
             return
 
         targets = [self.thief, ambush_target(self.thief, self.direction, self.walls)]
@@ -392,7 +409,7 @@ class Game:
             ("P1", "P2"),
         ):
             self.draw_marker(position, color, label, "#3f1020")
-        status_text = self.over or "Collect coins and watch the chase paths"
+        status_text = self.over or ("Paused. Press Space to resume" if self.paused else "Collect coins and watch the chase paths")
         self.info.config(text=f"{status_text}    |    Coins: {self.collected}/{MONEY_COUNT}")
 
     def draw_marker(

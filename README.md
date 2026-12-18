@@ -29,6 +29,7 @@ If the `python` command is not recognized, install Python with Tcl/Tk support, t
 - Select **New Game** to generate a new random map.
 - Press **R** to restart immediately from the keyboard.
 - Press **H** to show or hide the officers' planned paths.
+- Press **Space** to pause or resume the chase.
 
 ## A* pathfinding
 
