@@ -26,6 +26,8 @@ To reproduce a sequence of random maps, provide a seed when starting the game.
 python main.py --seed 42
 ```
 
+Set the initial chase speed from the command line with `python main.py --difficulty Hard`. Available values are `Easy`, `Medium`, and `Hard`.
+
 ## How to play
 
 - Use the arrow keys or **W**, **A**, **S**, **D** to move.

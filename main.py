@@ -132,7 +132,7 @@ def make_map() -> set[Cell]:
 
 
 class Game:
-    def __init__(self, root: tk.Tk) -> None:
+    def __init__(self, root: tk.Tk, difficulty: str = "Medium") -> None:
         self.root = root
         root.title("A* Chase | Thief and Police")
         root.configure(bg=COLORS["background"])
@@ -192,7 +192,7 @@ class Game:
             fg=COLORS["muted"],
             bg=COLORS["panel"],
         ).pack(side="right", padx=(8, 4))
-        self.level = tk.StringVar(value="Medium")
+        self.level = tk.StringVar(value=difficulty)
         for name in SPEEDS:
             tk.Radiobutton(
                 toolbar,
@@ -497,11 +497,12 @@ class Game:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Play Thief and Police.")
     parser.add_argument("--seed", type=int, help="Use a reproducible sequence of maps.")
+    parser.add_argument("--difficulty", choices=SPEEDS, default="Medium", help="Initial chase speed.")
     args = parser.parse_args()
     if args.seed is not None:
         random.seed(args.seed)
     root = tk.Tk()
-    Game(root)
+    Game(root, difficulty=args.difficulty)
     root.mainloop()
 
 
