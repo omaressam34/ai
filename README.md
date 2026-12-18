@@ -37,6 +37,7 @@ python main.py --seed 42
 - Press **H** to show or hide the officers' planned paths.
 - Press **Space** to pause or resume the chase.
 - Press **F1** to open the controls and game instructions.
+- The status bar tracks valid moves and collected coins for the current game.
 
 ## A* pathfinding
 

@@ -1,5 +1,6 @@
 import random
 import unittest
+from unittest.mock import Mock
 
 import main
 
@@ -45,6 +46,27 @@ class PathfindingTests(unittest.TestCase):
 
 
 class GameBehaviorTests(unittest.TestCase):
+    def test_wasd_keys_match_arrow_directions(self):
+        for key, arrow in {"w": "Up", "a": "Left", "s": "Down", "d": "Right"}.items():
+            self.assertEqual(main.MOVEMENT_KEYS[key], main.DIRECTIONS[arrow])
+
+    def test_pause_cancels_and_resume_schedules_chase(self):
+        game = main.Game.__new__(main.Game)
+        game.over = ""
+        game.paused = False
+        game.started = True
+        game.job = "pending"
+        game.root = Mock()
+        game.draw = Mock()
+        game.schedule_chase = Mock()
+        game.toggle_pause()
+        self.assertTrue(game.paused)
+        game.root.after_cancel.assert_called_once_with("pending")
+        self.assertIsNone(game.job)
+        game.toggle_pause()
+        self.assertFalse(game.paused)
+        game.schedule_chase.assert_called_once_with()
+
     def test_ambush_target_moves_ahead_and_stops_at_wall(self):
         walls = {(0, 3)}
         self.assertEqual(main.ambush_target((0, 0), (0, 1), walls), (0, 2))

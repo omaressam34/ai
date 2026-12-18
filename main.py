@@ -291,6 +291,7 @@ class Game:
         ]
         self.money = set(random.sample(free_cells, MONEY_COUNT))
         self.collected = 0
+        self.moves = 0
         self.thief = START
         self.police = list(POLICE_START)
         self.direction = (0, 1)
@@ -325,6 +326,7 @@ class Game:
 
         self.thief = next_cell
         self.started = True
+        self.moves += 1
         self.direction = direction
         if next_cell in self.money:
             self.money.remove(next_cell)
@@ -434,7 +436,7 @@ class Game:
         ):
             self.draw_marker(position, color, label, "#3f1020")
         status_text = self.over or ("Paused. Press Space to resume" if self.paused else "Collect coins and watch the chase paths")
-        self.info.config(text=f"{status_text}    |    Coins: {self.collected}/{MONEY_COUNT}")
+        self.info.config(text=f"{status_text}  |  Coins: {self.collected}/{MONEY_COUNT}  |  Moves: {self.moves}")
 
     def draw_marker(
         self, cell: Cell, color: str, label: str, text_color: str = "black"
