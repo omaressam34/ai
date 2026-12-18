@@ -289,6 +289,10 @@ class Game:
         self.draw()
 
     def move(self, event: tk.Event) -> None:
+        if event.keysym.lower() == "r":
+            self.reset()
+            return
+
         direction = DIRECTIONS.get(event.keysym)
         if direction is None or self.over:
             return

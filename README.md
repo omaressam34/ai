@@ -27,6 +27,7 @@ If the `python` command is not recognized, install Python with Tcl/Tk support, t
 - Avoid the police. They start chasing after your first valid move.
 - Choose Easy, Medium, or Hard to set the chase speed.
 - Select **New Game** to generate a new random map.
+- Press **R** to restart immediately from the keyboard.
 
 ## A* pathfinding
 
