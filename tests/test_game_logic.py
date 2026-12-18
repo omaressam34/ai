@@ -1,7 +1,7 @@
 import random
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import main
 
@@ -63,6 +63,8 @@ class GameBehaviorTests(unittest.TestCase):
         game.paused = False
         game.started = True
         game.job = "pending"
+        game.elapsed = 0.0
+        game.active_since = None
         game.root = Mock()
         game.draw = Mock()
         game.schedule_chase = Mock()
@@ -73,6 +75,15 @@ class GameBehaviorTests(unittest.TestCase):
         game.toggle_pause()
         self.assertFalse(game.paused)
         game.schedule_chase.assert_called_once_with()
+
+    def test_stopped_clock_excludes_paused_time(self):
+        game = main.Game.__new__(main.Game)
+        game.elapsed = 0.0
+        game.active_since = 10.0
+        with patch("main.monotonic", return_value=15.0):
+            game.stop_clock()
+        with patch("main.monotonic", return_value=100.0):
+            self.assertEqual(game.elapsed_seconds(), 5)
 
     def test_ambush_target_moves_ahead_and_stops_at_wall(self):
         walls = {(0, 3)}

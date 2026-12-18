@@ -8,6 +8,7 @@ import heapq
 import random
 import tkinter as tk
 from itertools import count
+from time import monotonic
 from tkinter import messagebox
 from typing import Iterator
 
@@ -304,6 +305,8 @@ class Game:
         self.over = ""
         self.started = False
         self.paused = False
+        self.elapsed = 0.0
+        self.active_since: float | None = None
         self.paths: list[list[Cell]] = []
         self.draw()
 
@@ -352,6 +355,8 @@ class Game:
 
         direction = (next_cell[0] - self.thief[0], next_cell[1] - self.thief[1])
         self.thief = next_cell
+        if not self.started:
+            self.active_since = monotonic()
         self.started = True
         self.moves += 1
         self.direction = direction
@@ -370,11 +375,26 @@ class Game:
             self.over = "Caught! The police got you."
         elif not self.money:
             self.over = "You escaped with all the coins!"
+        if self.over:
+            self.stop_clock()
+
+    def stop_clock(self) -> None:
+        if self.active_since is not None:
+            self.elapsed += monotonic() - self.active_since
+            self.active_since = None
+
+    def elapsed_seconds(self) -> int:
+        running = monotonic() - self.active_since if self.active_since is not None else 0
+        return int(self.elapsed + running)
 
     def toggle_pause(self) -> None:
         if self.over:
             return
         self.paused = not self.paused
+        if self.paused:
+            self.stop_clock()
+        elif self.started:
+            self.active_since = monotonic()
         if self.paused and self.job is not None:
             self.root.after_cancel(self.job)
             self.job = None
@@ -485,7 +505,8 @@ class Game:
         ):
             self.draw_marker(position, color, label, "#3f1020")
         status_text = self.over or ("Paused. Press Space to resume" if self.paused else "Collect coins and watch the chase paths")
-        self.info.config(text=f"{status_text}  |  Coins: {self.collected}/{MONEY_COUNT}  |  Moves: {self.moves}")
+        minutes, seconds = divmod(self.elapsed_seconds(), 60)
+        self.info.config(text=f"{status_text}  |  Coins: {self.collected}/{MONEY_COUNT}  |  Moves: {self.moves}  |  {minutes:02}:{seconds:02}")
 
     def draw_marker(
         self, cell: Cell, color: str, label: str, text_color: str = "black"

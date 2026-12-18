@@ -44,6 +44,7 @@ Set the initial chase speed from the command line with `python main.py --difficu
 - Press **Space** to pause or resume the chase.
 - Press **F1** to open the controls and game instructions.
 - The status bar tracks valid moves and collected coins for the current game.
+- The play timer starts on the first move and excludes paused time.
 
 ## A* pathfinding
 
