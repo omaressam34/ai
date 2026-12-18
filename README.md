@@ -29,6 +29,7 @@ python main.py --seed 42
 ## How to play
 
 - Use the arrow keys or **W**, **A**, **S**, **D** to move.
+- You can also click a neighboring open cell to move one step.
 - Collect all eight coins to win.
 - Avoid the police. They start chasing after your first valid move.
 - Choose Easy, Medium, or Hard to set the chase speed.

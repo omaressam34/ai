@@ -244,6 +244,7 @@ class Game:
             highlightthickness=0,
         )
         self.canvas.pack()
+        self.canvas.bind("<Button-1>", self.click_cell)
 
         legend = tk.Frame(shell, bg=COLORS["background"])
         legend.pack(fill="x", pady=(9, 0))
@@ -321,9 +322,19 @@ class Game:
             return
 
         next_cell = (self.thief[0] + direction[0], self.thief[1] + direction[1])
+        self.move_to(next_cell)
+
+    def click_cell(self, event: tk.Event) -> None:
+        cell = (event.y // CELL_SIZE, event.x // CELL_SIZE)
+        self.move_to(cell)
+
+    def move_to(self, next_cell: Cell) -> None:
+        if self.over or self.paused:
+            return
         if next_cell not in neighbors(self.thief, self.walls):
             return
 
+        direction = (next_cell[0] - self.thief[0], next_cell[1] - self.thief[1])
         self.thief = next_cell
         self.started = True
         self.moves += 1
