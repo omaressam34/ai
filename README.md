@@ -43,6 +43,7 @@ Set the initial chase speed from the command line with `python main.py --difficu
 - Press **C** to show or hide a route to the nearest coin by path length.
 - Press **Space** to pause or resume the chase.
 - Press **F1** to open the controls and game instructions.
+- Press **F11** to toggle fullscreen. Press **Escape** to leave fullscreen.
 - The status bar tracks valid moves and collected coins for the current game.
 - The play timer starts on the first move and excludes paused time.
 

@@ -140,7 +140,7 @@ class Game:
         root.resizable(False, False)
 
         shell = tk.Frame(root, bg=COLORS["background"], padx=16, pady=14)
-        shell.pack()
+        shell.pack(expand=True)
 
         header = tk.Frame(shell, bg=COLORS["background"])
         header.pack(fill="x", pady=(0, 12))
@@ -279,6 +279,7 @@ class Game:
         self.show_paths = True
         self.show_grid = True
         self.show_coin_hint = False
+        self.fullscreen = False
         self.board_key: tuple[frozenset[Cell], bool] | None = None
         self.reset()
 
@@ -311,6 +312,14 @@ class Game:
         self.draw()
 
     def move(self, event: tk.Event) -> None:
+        if event.keysym == "F11":
+            self.fullscreen = not self.fullscreen
+            self.root.attributes("-fullscreen", self.fullscreen)
+            return
+        if event.keysym == "Escape" and self.fullscreen:
+            self.fullscreen = False
+            self.root.attributes("-fullscreen", False)
+            return
         if event.keysym == "F1":
             self.show_help()
             return
@@ -415,6 +424,7 @@ class Game:
                 "Show or hide paths: H\n"
                 "Show or hide grid lines: G\n"
                 "Show or hide nearest coin route: C\n"
+                "Toggle fullscreen: F11\n"
                 "Help: F1\n\n"
                 "Collect every coin and avoid the officers.",
                 parent=self.root,
