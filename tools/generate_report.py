@@ -275,7 +275,7 @@ def build_report():
     story.append(para("Run instructions", styles["Subsection"]))
     story.append(
         para(
-            "1. Install Python 3.10+ with Tcl/Tk support.<br/>2. Open a terminal in the project directory.<br/>3. Run: <font name='Courier'>python main.py</font><br/>4. Use the arrow keys to move, select a chase speed, and press New Game to restart.",
+            "1. Install Python 3.10+ with Tcl/Tk support.<br/>2. Open a terminal in the project directory.<br/>3. Run: <font name='Courier'>python main.py</font><br/>4. Use the arrow keys to move, select a chase speed, press R to restart, or press H to toggle the planned paths.",
             styles["BodyTextCustom"],
         )
     )

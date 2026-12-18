@@ -28,6 +28,7 @@ If the `python` command is not recognized, install Python with Tcl/Tk support, t
 - Choose Easy, Medium, or Hard to set the chase speed.
 - Select **New Game** to generate a new random map.
 - Press **R** to restart immediately from the keyboard.
+- Press **H** to show or hide the officers' planned paths.
 
 ## A* pathfinding
 

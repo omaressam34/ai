@@ -220,7 +220,7 @@ class Game:
         self.info.pack(side="right", fill="x", expand=True)
         self.help_label = tk.Label(
             status,
-            text="Move with arrow keys  •  Collect every coin  •  Escape the police",
+            text="Arrows: move  •  R: restart  •  H: toggle paths",
             font=("Segoe UI", 9),
             fg=COLORS["muted"],
             bg=COLORS["panel"],
@@ -265,6 +265,7 @@ class Game:
         root.bind("<KeyPress>", self.move)
 
         self.job: str | None = None
+        self.show_paths = True
         self.reset()
 
     def reset(self) -> None:
@@ -291,6 +292,10 @@ class Game:
     def move(self, event: tk.Event) -> None:
         if event.keysym.lower() == "r":
             self.reset()
+            return
+        if event.keysym.lower() == "h":
+            self.show_paths = not self.show_paths
+            self.draw()
             return
 
         direction = DIRECTIONS.get(event.keysym)
@@ -358,7 +363,8 @@ class Game:
                     outline=COLORS["background"],
                 )
 
-        for path, color in zip(self.paths, (COLORS["police_1"], COLORS["police_2"])):
+        visible_paths = self.paths if self.show_paths else []
+        for path, color in zip(visible_paths, (COLORS["police_1"], COLORS["police_2"])):
             for first, second in zip(path, path[1:]):
                 x0 = first[1] * CELL_SIZE + CELL_SIZE // 2
                 y0 = first[0] * CELL_SIZE + CELL_SIZE // 2
