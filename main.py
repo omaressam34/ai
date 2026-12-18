@@ -312,6 +312,12 @@ class Game:
         self.draw()
 
     def move(self, event: tk.Event) -> None:
+        if event.keysym in ("plus", "equal", "KP_Add"):
+            self.change_speed(1)
+            return
+        if event.keysym in ("minus", "KP_Subtract"):
+            self.change_speed(-1)
+            return
         if event.keysym == "F11":
             self.fullscreen = not self.fullscreen
             self.root.attributes("-fullscreen", self.fullscreen)
@@ -411,6 +417,16 @@ class Game:
             self.schedule_chase()
         self.draw()
 
+    def change_speed(self, step: int) -> None:
+        levels = list(SPEEDS)
+        index = max(0, min(len(levels) - 1, levels.index(self.level.get()) + step))
+        self.level.set(levels[index])
+        if self.job is not None:
+            self.root.after_cancel(self.job)
+            self.job = None
+            if not self.paused and not self.over:
+                self.schedule_chase()
+
     def show_help(self) -> None:
         resume_after_help = not self.paused and not self.over
         if resume_after_help:
@@ -425,6 +441,7 @@ class Game:
                 "Show or hide grid lines: G\n"
                 "Show or hide nearest coin route: C\n"
                 "Toggle fullscreen: F11\n"
+                "Change chase speed: + or -\n"
                 "Help: F1\n\n"
                 "Collect every coin and avoid the officers.",
                 parent=self.root,

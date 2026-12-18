@@ -35,6 +35,7 @@ Set the initial chase speed from the command line with `python main.py --difficu
 - Collect all eight coins to win.
 - Avoid the police. They start chasing after your first valid move.
 - Choose Easy, Medium, or Hard to set the chase speed.
+- Press **+** or **-** to change the chase speed from the keyboard.
 - Select **New Game** to generate a new random map.
 - Press **R** to restart immediately from the keyboard.
 - Press **B** to replay the current map with the same walls and coins.
