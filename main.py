@@ -277,6 +277,7 @@ class Game:
         self.job: str | None = None
         self.show_paths = True
         self.show_grid = True
+        self.show_coin_hint = False
         self.reset()
 
     def reset(self) -> None:
@@ -319,6 +320,10 @@ class Game:
             return
         if event.keysym.lower() == "g":
             self.show_grid = not self.show_grid
+            self.draw()
+            return
+        if event.keysym.lower() == "c":
+            self.show_coin_hint = not self.show_coin_hint
             self.draw()
             return
 
@@ -427,6 +432,20 @@ class Game:
                     (row + 1) * CELL_SIZE,
                     fill=color,
                     outline=COLORS["background"] if self.show_grid else color,
+                )
+
+        if self.show_coin_hint and self.money:
+            routes = (astar(self.thief, coin, self.walls) for coin in self.money)
+            route = min((path for path in routes if path), key=len, default=[])
+            for first, second in zip(route, route[1:]):
+                self.canvas.create_line(
+                    first[1] * CELL_SIZE + CELL_SIZE // 2,
+                    first[0] * CELL_SIZE + CELL_SIZE // 2,
+                    second[1] * CELL_SIZE + CELL_SIZE // 2,
+                    second[0] * CELL_SIZE + CELL_SIZE // 2,
+                    fill="#84cc16",
+                    width=3,
+                    dash=(3, 4),
                 )
 
         visible_paths = self.paths if self.show_paths else []
