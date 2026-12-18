@@ -8,6 +8,7 @@ import heapq
 import random
 import tkinter as tk
 from itertools import count
+from tkinter import messagebox
 from typing import Iterator
 
 Cell = tuple[int, int]
@@ -228,7 +229,7 @@ class Game:
         self.info.pack(side="right", fill="x", expand=True)
         self.help_label = tk.Label(
             status,
-            text="Arrows/WASD: move  •  Space: pause  •  R: restart  •  H: paths",
+            text="Arrows/WASD: move  •  Space: pause  •  F1: help",
             font=("Segoe UI", 9),
             fg=COLORS["muted"],
             bg=COLORS["panel"],
@@ -300,6 +301,9 @@ class Game:
         self.draw()
 
     def move(self, event: tk.Event) -> None:
+        if event.keysym == "F1":
+            self.show_help()
+            return
         if event.keysym == "space":
             self.toggle_pause()
             return
@@ -348,6 +352,25 @@ class Game:
         elif not self.paused and self.started:
             self.schedule_chase()
         self.draw()
+
+    def show_help(self) -> None:
+        resume_after_help = not self.paused and not self.over
+        if resume_after_help:
+            self.toggle_pause()
+        try:
+            messagebox.showinfo(
+                "Game Controls",
+                "Move: arrow keys or WASD\n"
+                "Pause or resume: Space\n"
+                "Restart: R\n"
+                "Show or hide paths: H\n"
+                "Help: F1\n\n"
+                "Collect every coin and avoid the officers.",
+                parent=self.root,
+            )
+        finally:
+            if resume_after_help:
+                self.toggle_pause()
 
     def schedule_chase(self) -> None:
         self.job = self.root.after(SPEEDS[self.level.get()], self.chase)

@@ -36,6 +36,7 @@ python main.py --seed 42
 - Press **R** to restart immediately from the keyboard.
 - Press **H** to show or hide the officers' planned paths.
 - Press **Space** to pause or resume the chase.
+- Press **F1** to open the controls and game instructions.
 
 ## A* pathfinding
 
